@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NAVALSEC — Contrôle d'accès. Saisissez les codes pour déverrouiller le sas." />
+  <title>LE SAS — NAVALSEC ACCESS CONTROL</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23091120'/><circle cx='8' cy='8' r='5' fill='none' stroke='%2333ff66' stroke-width='2'/><rect x='7' y='2' width='2' height='12' fill='%2333ff66'/><rect x='2' y='7' width='12' height='2' fill='%2333ff66'/></svg>" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <div id="hud">
+      <div id="hud-top">
+        <div id="hud-title">NAVALSEC<span class="dim"> // SAS N°7</span></div>
+        <div id="hud-buttons">
+          <button id="btn-sound" type="button" title="Son" aria-label="Activer ou couper le son">SND&nbsp;OFF</button>
+        </div>
+      </div>
+
+      <div id="terminal" role="region" aria-label="Terminal de contrôle d'accès">
+        <div id="term-header">
+          <span id="term-title">NAVALSEC v2.1 — ACCESS CONTROL</span>
+          <span id="term-progress">[░░░░░] 0/5</span>
+        </div>
+        <div id="term-log" aria-live="polite"></div>
+        <form id="term-form" autocomplete="off">
+          <label for="term-input" id="term-prompt">&gt;</label>
+          <input id="term-input" type="text" spellcheck="false" autocomplete="off"
+                 autocapitalize="off" aria-label="Saisir un flag ou une commande" maxlength="120" />
+          <span id="term-cursor" aria-hidden="true"></span>
+        </form>
+      </div>
+    </div>
+
+    <div id="victory" hidden>
+      <div id="victory-box">
+        <div id="victory-title">ACCÈS AUTORISÉ</div>
+        <div id="victory-msg"></div>
+        <div id="victory-hint">— tapez « reset » dans le terminal pour reverrouiller —</div>
+      </div>
+    </div>
+
+    <div id="wopr" hidden aria-hidden="true">
+      <pre id="wopr-text"></pre>
+    </div>
+
+    <div id="flash" aria-hidden="true"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
